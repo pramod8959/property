@@ -1,0 +1,21 @@
+
+jurisdiction:
+  country: US
+  state: TX
+  county: Harris
+  municipality: null
+
+sources:
+  - name: HCAD — Harris County Appraisal District
+    base_url: https://hcad.org
+    search_type: address
+    data_types:
+      - tax
+      - ownership
+      - parcel
+      - valuation
+    scraper: us_texas_harris_hcad
+    requires_browser: true
+    params:
+      notes: Primary source for Houston properties
+    last_verified: "2026-04-19"

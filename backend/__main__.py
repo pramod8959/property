@@ -10,7 +10,6 @@ Install deps first:
 Env (optional): API_HOST, API_PORT, API_RELOAD; `.env` is read from the repo root.
 """
 from __future__ import annotations
-
 import os
 import sys
 from pathlib import Path

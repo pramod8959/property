@@ -1,0 +1,12 @@
+jurisdiction:
+  country: US
+  state: IL
+  county: Cook
+  municipality: null
+
+sources:
+  - name: Cook County Assessor — Socrata API
+    base_url: https://datacatalog.cookcountyil.gov 
+    scraper: us_illinois_cook_socrata
+    priority: 1
+    params: {}

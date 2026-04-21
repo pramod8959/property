@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote_plus
 
 from playwright.async_api import Browser, Page, Playwright, async_playwright
+from playwright_stealth import stealth
 
 from core.address.models import NormalizedAddress
 from core.scraping.base import BaseScraper
@@ -71,7 +72,11 @@ class BSAOnlineScraper(BaseScraper):
                 self._playwright = await async_playwright().start()
                 self._browser = await self._playwright.chromium.launch(
                     headless=self.headless,
-                    args=["--disable-blink-features=AutomationControlled"],
+                    args=[
+        "--disable-blink-features=AutomationControlled",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+    ],
                 )
             except Exception as e:
                 err = str(e)
@@ -103,11 +108,13 @@ class BSAOnlineScraper(BaseScraper):
                 "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             ),
-            viewport={"width": 1365, "height": 900},
+            viewport={"width": 1366, "height": 768},
             locale="en-US",
+            java_script_enabled=True,
             timezone_id="America/Detroit",
         )
         page = await context.new_page()
+        await stealth(page)
         page.set_default_timeout(60000)
 
         try:

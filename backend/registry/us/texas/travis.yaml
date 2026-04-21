@@ -1,0 +1,18 @@
+jurisdiction:
+  country: US
+  state: TX
+  county: Travis
+  municipality: null
+
+sources:
+  - name: Travis CAD — Property Search API
+    base_url: https://traviscad.org
+    search_type: address
+    data_types:
+      - tax
+      - ownership
+      - parcel
+      - valuation
+    scraper: us_texas_travis_api
+    requires_browser: false
+    last_verified: "2026-04-19"

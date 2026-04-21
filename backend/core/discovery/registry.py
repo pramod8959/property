@@ -11,6 +11,7 @@ These YAML files remain useful for:
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
 
 import yaml
 
@@ -27,7 +28,7 @@ class SourceConfig:
     name: str
     base_url: str
     scraper: str
-    uid: str | None = None
+    uid: Optional[str] = None
     search_type: str = "address"
     requires_browser: bool = False
     data_types: list[str] = field(default_factory=list)
@@ -39,7 +40,7 @@ class JurisdictionEntry:
     country: str
     state: str
     county: str
-    municipality: str | None = None
+    municipality: Optional[str] = None
     sources: list[SourceConfig] = field(default_factory=list)
 
 
@@ -98,7 +99,7 @@ class JurisdictionRegistry:
     def _make_key(country: str, state: str, county: str) -> str:
         return f"{country}:{state}:{county}".upper()
 
-    def lookup(self, address: NormalizedAddress) -> JurisdictionEntry | None:
+    def lookup(self, address: NormalizedAddress) -> Optional[JurisdictionEntry]:
         key = self._make_key(
             address.country,
             address.state or "",

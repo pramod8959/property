@@ -1,6 +1,6 @@
 import logging
 import re
-from typing import Any
+from typing import Any, Dict, Optional
 
 import usaddress
 
@@ -43,13 +43,14 @@ COUNTY_LOOKUP = {
     ("MI", "49014"): "Calhoun",
     ("MI", "49015"): "Calhoun",
     ("MI", "49037"): "Calhoun",
+    ("TX", "77002"): "Harris",
 }
 
 
 def normalize_address(
     raw: str,
-    county: str | None = None,
-    country_code: str | None = None,
+    county: Optional[str] = None,
+    country_code: Optional[str] = None,
 ) -> NormalizedAddress:
     """
     Parse an address into structured components.
@@ -103,7 +104,7 @@ def normalize_address(
     return NormalizedAddress(**fields)
 
 
-def _india_address_heuristic(raw: str) -> dict[str, Any] | None:
+def _india_address_heuristic(raw: str) -> Optional[Dict[str, Any]]:
     """
     When Nominatim is unavailable, infer city/state/PIN from common
     '..., City, State 560xxx' trailing pattern (Bengaluru, etc.).
@@ -144,7 +145,7 @@ def _india_address_heuristic(raw: str) -> dict[str, Any] | None:
 
 def _normalize_international(
     raw: str,
-    county_hint: str | None,
+    county_hint: Optional[str],
     country_code: str,
 ) -> NormalizedAddress:
     """Worldwide path: bias geocoder with ISO country; map admin areas for registry lookup."""
@@ -184,7 +185,7 @@ def _normalize_international(
     return NormalizedAddress(**fields)
 
 
-def _fallback_parse(raw: str, county: str | None) -> NormalizedAddress:
+def _fallback_parse(raw: str, county: Optional[str]) -> NormalizedAddress:
     """Regex-based fallback for addresses usaddress can't handle."""
     pattern = r"^(\d+)\s+(.+?),\s*(.+?),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$"
     m = re.match(pattern, raw, re.IGNORECASE)
@@ -215,7 +216,7 @@ def _slug(s: str) -> str:
     return re.sub(r"_+", "_", s).strip("_")
 
 
-def _resolve_pipeline(fields: dict) -> str | None:
+def _resolve_pipeline(fields: dict) -> Optional[str]:
     """Stable id for registry lookup: ``us_mi_calhoun`` (US) or ``gb_england_surrey`` (international)."""
     cc = (fields.get("country") or "US").upper()
     state = fields.get("state") or ""

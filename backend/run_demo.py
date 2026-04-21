@@ -41,8 +41,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("demo")
 
-TARGET_ADDRESS = "21013 DANA Drive, Battle Creek, MI 49017"
-TARGET_COUNTY = "Calhoun"
+TARGET_ADDRESS = "1001 Preston St, Houston, TX 77002"
+TARGET_COUNTY = "Harris"
 
 
 def print_section(title: str):
